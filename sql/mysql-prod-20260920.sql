@@ -139,7 +139,7 @@ LOCK TABLES `sys_config` WRITE;
 INSERT INTO `sys_config` VALUES (1,'主框架页-默认皮肤样式名称','sys.index.skinName','skin-blue','Y','admin','2026-07-28 11:03:49','',NULL,'蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow');
 INSERT INTO `sys_config` VALUES (2,'用户管理-账号初始密码','sys.user.initPassword','123456','Y','admin','2026-07-28 11:03:49','',NULL,'初始化密码 123456');
 INSERT INTO `sys_config` VALUES (3,'主框架页-侧边栏主题','sys.index.sideTheme','theme-dark','Y','admin','2026-07-28 11:03:49','',NULL,'深色主题theme-dark，浅色主题theme-light');
-INSERT INTO `sys_config` VALUES (4,'账号自助-验证码开关','sys.account.captchaEnabled','true','Y','admin','2026-07-28 11:03:49','',NULL,'是否开启验证码功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (4,'账号自助-验证码开关','sys.account.captchaEnabled','false','Y','admin','2026-07-28 11:03:49','',NULL,'是否开启验证码功能（true开启，false关闭）');
 INSERT INTO `sys_config` VALUES (5,'账号自助-是否开启用户注册功能','sys.account.registerUser','false','Y','admin','2026-07-28 11:03:49','',NULL,'是否开启注册用户功能（true开启，false关闭）');
 INSERT INTO `sys_config` VALUES (6,'用户登录-黑名单列表','sys.login.blackIPList','','Y','admin','2026-07-28 11:03:49','',NULL,'设置登录IP黑名单限制，多个匹配项以;分隔，支持匹配（*通配、网段）');
 INSERT INTO `sys_config` VALUES (7,'用户管理-初始密码修改策略','sys.account.initPasswordModify','1','Y','admin','2026-07-28 11:03:49','',NULL,'0：初始密码修改策略关闭，没有任何提示，1：提醒用户，如果未修改初始密码，则在登录时就会提醒修改密码对话框');
@@ -323,9 +323,6 @@ CREATE TABLE `sys_job` (
 
 LOCK TABLES `sys_job` WRITE;
 /*!40000 ALTER TABLE `sys_job` DISABLE KEYS */;
-INSERT INTO `sys_job` VALUES (1,'系统默认（无参）','DEFAULT','ryTask.ryNoParams','0/10 * * * * ?','3','1','1','admin','2026-07-28 11:03:49','',NULL,'');
-INSERT INTO `sys_job` VALUES (2,'系统默认（有参）','DEFAULT','ryTask.ryParams(\'ry\')','0/15 * * * * ?','3','1','1','admin','2026-07-28 11:03:49','',NULL,'');
-INSERT INTO `sys_job` VALUES (3,'系统默认（多参）','DEFAULT','ryTask.ryMultipleParams(\'ry\', true, 2000L, 316.50D, 100)','0/20 * * * * ?','3','1','1','admin','2026-07-28 11:03:49','',NULL,'');
 /*!40000 ALTER TABLE `sys_job` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -430,9 +427,9 @@ CREATE TABLE `sys_menu` (
 
 LOCK TABLES `sys_menu` WRITE;
 /*!40000 ALTER TABLE `sys_menu` DISABLE KEYS */;
-INSERT INTO `sys_menu` VALUES (1,'系统管理',0,1,'system',NULL,'','',1,0,'M','0','0','','system','admin','2026-07-28 11:03:39','',NULL,'系统管理目录');
-INSERT INTO `sys_menu` VALUES (2,'系统监控',0,2,'monitor',NULL,'','',1,0,'M','0','1','','monitor','admin','2026-07-28 11:03:39','admin','2026-09-20 16:46:35','系统监控目录');
-INSERT INTO `sys_menu` VALUES (3,'系统工具',0,3,'tool',NULL,'','',1,0,'M','0','1','','tool','admin','2026-07-28 11:03:39','admin','2026-07-29 16:14:47','系统工具目录');
+INSERT INTO `sys_menu` VALUES (1,'系统管理',0,95,'system',NULL,'','',1,0,'M','0','0','','system','admin','2026-07-28 11:03:39','',NULL,'系统管理目录');
+INSERT INTO `sys_menu` VALUES (2,'系统监控',0,96,'monitor',NULL,'','',1,0,'M','0','1','','monitor','admin','2026-07-28 11:03:39','admin','2026-09-20 16:46:35','系统监控目录');
+INSERT INTO `sys_menu` VALUES (3,'系统工具',0,97,'tool',NULL,'','',1,0,'M','0','1','','tool','admin','2026-07-28 11:03:39','admin','2026-07-29 16:14:47','系统工具目录');
 INSERT INTO `sys_menu` VALUES (100,'用户管理',1,1,'user','system/user/index','','',1,0,'C','0','0','system:user:list','user','admin','2026-07-28 11:03:39','',NULL,'用户管理菜单');
 INSERT INTO `sys_menu` VALUES (101,'角色管理',1,2,'role','system/role/index','','',1,0,'C','0','0','system:role:list','peoples','admin','2026-07-28 11:03:39','',NULL,'角色管理菜单');
 INSERT INTO `sys_menu` VALUES (102,'菜单管理',1,3,'menu','system/menu/index','','',1,0,'C','0','0','system:menu:list','tree-table','admin','2026-07-28 11:03:39','',NULL,'菜单管理菜单');

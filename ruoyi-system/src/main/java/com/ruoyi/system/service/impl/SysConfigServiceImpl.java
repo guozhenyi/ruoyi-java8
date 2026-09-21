@@ -88,7 +88,8 @@ public class SysConfigServiceImpl implements ISysConfigService
         String captchaEnabled = selectConfigByKey("sys.account.captchaEnabled");
         if (StringUtils.isEmpty(captchaEnabled))
         {
-            return true;
+            // 缺省关闭验证码，只有显式配置为 true 时才校验
+            return false;
         }
         return Convert.toBool(captchaEnabled);
     }
