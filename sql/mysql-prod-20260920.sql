@@ -127,7 +127,7 @@ CREATE TABLE `sys_config` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`config_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='参数配置表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='参数配置表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -170,7 +170,7 @@ CREATE TABLE `sys_dept` (
   `update_by` varchar(64) DEFAULT '' COMMENT '更新者',
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`dept_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='部门表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='部门表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -210,7 +210,7 @@ CREATE TABLE `sys_dict_data` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_code`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='字典数据表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='字典数据表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -270,7 +270,7 @@ CREATE TABLE `sys_dict_type` (
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`dict_id`),
   UNIQUE KEY `dict_type` (`dict_type`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='字典类型表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='字典类型表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -314,7 +314,7 @@ CREATE TABLE `sys_job` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT '' COMMENT '备注信息',
   PRIMARY KEY (`job_id`,`job_name`,`job_group`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='定时任务调度表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='定时任务调度表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -377,7 +377,7 @@ CREATE TABLE `sys_logininfor` (
   PRIMARY KEY (`info_id`),
   KEY `idx_sys_logininfor_s` (`status`),
   KEY `idx_sys_logininfor_lt` (`login_time`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统访问记录';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='系统访问记录';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -418,7 +418,7 @@ CREATE TABLE `sys_menu` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT '' COMMENT '备注',
   PRIMARY KEY (`menu_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单权限表';
+) ENGINE=InnoDB AUTO_INCREMENT=2000 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='菜单权限表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -428,7 +428,7 @@ CREATE TABLE `sys_menu` (
 LOCK TABLES `sys_menu` WRITE;
 /*!40000 ALTER TABLE `sys_menu` DISABLE KEYS */;
 INSERT INTO `sys_menu` VALUES (1,'系统管理',0,95,'system',NULL,'','',1,0,'M','0','0','','system','admin','2026-07-28 11:03:39','',NULL,'系统管理目录');
-INSERT INTO `sys_menu` VALUES (2,'系统监控',0,96,'monitor',NULL,'','',1,0,'M','0','1','','monitor','admin','2026-07-28 11:03:39','admin','2026-09-20 16:46:35','系统监控目录');
+INSERT INTO `sys_menu` VALUES (2,'系统监控',0,96,'monitor',NULL,'','',1,0,'M','0','0','','monitor','admin','2026-07-28 11:03:39','admin','2026-09-20 16:46:35','系统监控目录');
 INSERT INTO `sys_menu` VALUES (3,'系统工具',0,97,'tool',NULL,'','',1,0,'M','0','1','','tool','admin','2026-07-28 11:03:39','admin','2026-07-29 16:14:47','系统工具目录');
 INSERT INTO `sys_menu` VALUES (100,'用户管理',1,1,'user','system/user/index','','',1,0,'C','0','0','system:user:list','user','admin','2026-07-28 11:03:39','',NULL,'用户管理菜单');
 INSERT INTO `sys_menu` VALUES (101,'角色管理',1,2,'role','system/role/index','','',1,0,'C','0','0','system:role:list','peoples','admin','2026-07-28 11:03:39','',NULL,'角色管理菜单');
@@ -436,15 +436,15 @@ INSERT INTO `sys_menu` VALUES (102,'菜单管理',1,3,'menu','system/menu/index'
 INSERT INTO `sys_menu` VALUES (103,'部门管理',1,4,'dept','system/dept/index','','',1,0,'C','0','0','system:dept:list','tree','admin','2026-07-28 11:03:39','',NULL,'部门管理菜单');
 INSERT INTO `sys_menu` VALUES (104,'岗位管理',1,5,'post','system/post/index','','',1,0,'C','0','0','system:post:list','post','admin','2026-07-28 11:03:39','',NULL,'岗位管理菜单');
 INSERT INTO `sys_menu` VALUES (105,'字典管理',1,6,'dict','system/dict/index','','',1,0,'C','0','0','system:dict:list','dict','admin','2026-07-28 11:03:39','',NULL,'字典管理菜单');
-INSERT INTO `sys_menu` VALUES (106,'参数设置',1,7,'config','system/config/index','','',1,0,'C','0','1','system:config:list','edit','admin','2026-07-28 11:03:39','admin','2026-07-30 14:52:59','参数设置菜单');
+INSERT INTO `sys_menu` VALUES (106,'参数设置',1,7,'config','system/config/index','','',1,0,'C','0','0','system:config:list','edit','admin','2026-07-28 11:03:39','admin','2026-07-30 14:52:59','参数设置菜单');
 INSERT INTO `sys_menu` VALUES (107,'通知公告',1,8,'notice','system/notice/index','','',1,0,'C','0','1','system:notice:list','message','admin','2026-07-28 11:03:39','admin','2026-07-30 14:52:28','通知公告菜单');
-INSERT INTO `sys_menu` VALUES (108,'日志管理',1,9,'log','','','',1,0,'M','0','0','','log','admin','2026-07-28 11:03:39','',NULL,'日志管理菜单');
-INSERT INTO `sys_menu` VALUES (109,'在线用户',2,1,'online','monitor/online/index','','',1,0,'C','0','1','monitor:online:list','online','admin','2026-07-28 11:03:39','admin','2026-07-30 14:51:44','在线用户菜单');
+INSERT INTO `sys_menu` VALUES (108,'日志管理',2,66,'log','','','',1,0,'M','0','0','','log','admin','2026-07-28 11:03:39','',NULL,'日志管理菜单');
+INSERT INTO `sys_menu` VALUES (109,'在线用户',2,1,'online','monitor/online/index','','',1,0,'C','0','0','monitor:online:list','online','admin','2026-07-28 11:03:39','admin','2026-07-30 14:51:44','在线用户菜单');
 INSERT INTO `sys_menu` VALUES (110,'定时任务',2,2,'job','monitor/job/index','','',1,0,'C','0','1','monitor:job:list','job','admin','2026-07-28 11:03:39','admin','2026-07-30 14:51:50','定时任务菜单');
 INSERT INTO `sys_menu` VALUES (111,'数据监控',2,3,'druid','monitor/druid/index','','',1,0,'C','0','1','monitor:druid:list','druid','admin','2026-07-28 11:03:39','admin','2026-07-30 14:51:57','数据监控菜单');
 INSERT INTO `sys_menu` VALUES (112,'服务监控',2,4,'server','monitor/server/index','','',1,0,'C','0','0','monitor:server:list','server','admin','2026-07-28 11:03:39','',NULL,'服务监控菜单');
-INSERT INTO `sys_menu` VALUES (113,'缓存监控',2,5,'cache','monitor/cache/index','','',1,0,'C','0','0','monitor:cache:list','redis','admin','2026-07-28 11:03:39','',NULL,'缓存监控菜单');
-INSERT INTO `sys_menu` VALUES (114,'缓存列表',2,6,'cacheList','monitor/cache/list','','',1,0,'C','0','0','monitor:cache:list','redis-list','admin','2026-07-28 11:03:39','',NULL,'缓存列表菜单');
+INSERT INTO `sys_menu` VALUES (113,'缓存监控',2,5,'cache','monitor/cache/index','','',1,0,'C','0','1','monitor:cache:list','redis','admin','2026-07-28 11:03:39','',NULL,'缓存监控菜单');
+INSERT INTO `sys_menu` VALUES (114,'缓存列表',2,6,'cacheList','monitor/cache/list','','',1,0,'C','0','1','monitor:cache:list','redis-list','admin','2026-07-28 11:03:39','',NULL,'缓存列表菜单');
 INSERT INTO `sys_menu` VALUES (115,'表单构建',3,1,'build','tool/build/index','','',1,0,'C','0','0','tool:build:list','build','admin','2026-07-28 11:03:39','',NULL,'表单构建菜单');
 INSERT INTO `sys_menu` VALUES (116,'代码生成',3,2,'gen','tool/gen/index','','',1,0,'C','0','0','tool:gen:list','code','admin','2026-07-28 11:03:39','',NULL,'代码生成菜单');
 INSERT INTO `sys_menu` VALUES (117,'系统接口',3,3,'swagger','tool/swagger/index','','',1,0,'C','0','0','tool:swagger:list','swagger','admin','2026-07-28 11:03:39','',NULL,'系统接口菜单');
@@ -533,7 +533,7 @@ CREATE TABLE `sys_notice` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(255) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`notice_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='通知公告表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='通知公告表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -600,7 +600,7 @@ CREATE TABLE `sys_oper_log` (
   KEY `idx_sys_oper_log_bt` (`business_type`),
   KEY `idx_sys_oper_log_s` (`status`),
   KEY `idx_sys_oper_log_ot` (`oper_time`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作日志记录';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='操作日志记录';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -631,7 +631,7 @@ CREATE TABLE `sys_post` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`post_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='岗位信息表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='岗位信息表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -670,7 +670,7 @@ CREATE TABLE `sys_role` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`role_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色信息表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色信息表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -679,9 +679,9 @@ CREATE TABLE `sys_role` (
 
 LOCK TABLES `sys_role` WRITE;
 /*!40000 ALTER TABLE `sys_role` DISABLE KEYS */;
-INSERT INTO `sys_role` VALUES (1,'超级管理员','admin',1,'1',1,1,'0','0','admin','2026-07-28 11:03:38','',NULL,'超级管理员');
-INSERT INTO `sys_role` VALUES (2,'系统管理员','system',2,'2',1,1,'0','0','admin','2026-07-28 11:03:38','admin','2026-07-29 11:22:11','');
-INSERT INTO `sys_role` VALUES (3,'普通角色','common',2,'2',1,1,'0','0','admin','2026-07-28 11:03:38','admin','2026-07-29 11:22:11','');
+INSERT INTO `sys_role` VALUES (1,'超级管理员','admin',1,'1',1,1,'0','0','admin','2026-07-28 11:03:38','',NULL,'');
+INSERT INTO `sys_role` VALUES (2,'系统管理员','system',2,'1',1,1,'0','0','admin','2026-07-28 11:03:38','',NULL,'');
+INSERT INTO `sys_role` VALUES (3,'普通角色','common',3,'1',1,1,'0','0','admin','2026-07-28 11:03:38','',NULL,'');
 /*!40000 ALTER TABLE `sys_role` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -728,6 +728,70 @@ CREATE TABLE `sys_role_menu` (
 
 LOCK TABLES `sys_role_menu` WRITE;
 /*!40000 ALTER TABLE `sys_role_menu` DISABLE KEYS */;
+INSERT INTO `sys_role_menu` VALUES (2,1);
+INSERT INTO `sys_role_menu` VALUES (2,2);
+INSERT INTO `sys_role_menu` VALUES (2,100);
+INSERT INTO `sys_role_menu` VALUES (2,101);
+INSERT INTO `sys_role_menu` VALUES (2,102);
+INSERT INTO `sys_role_menu` VALUES (2,103);
+INSERT INTO `sys_role_menu` VALUES (2,104);
+INSERT INTO `sys_role_menu` VALUES (2,105);
+INSERT INTO `sys_role_menu` VALUES (2,106);
+INSERT INTO `sys_role_menu` VALUES (2,107);
+INSERT INTO `sys_role_menu` VALUES (2,108);
+INSERT INTO `sys_role_menu` VALUES (2,109);
+INSERT INTO `sys_role_menu` VALUES (2,112);
+INSERT INTO `sys_role_menu` VALUES (2,500);
+INSERT INTO `sys_role_menu` VALUES (2,501);
+INSERT INTO `sys_role_menu` VALUES (2,1000);
+INSERT INTO `sys_role_menu` VALUES (2,1001);
+INSERT INTO `sys_role_menu` VALUES (2,1002);
+INSERT INTO `sys_role_menu` VALUES (2,1003);
+INSERT INTO `sys_role_menu` VALUES (2,1004);
+INSERT INTO `sys_role_menu` VALUES (2,1005);
+INSERT INTO `sys_role_menu` VALUES (2,1006);
+INSERT INTO `sys_role_menu` VALUES (2,1007);
+INSERT INTO `sys_role_menu` VALUES (2,1008);
+INSERT INTO `sys_role_menu` VALUES (2,1009);
+INSERT INTO `sys_role_menu` VALUES (2,1010);
+INSERT INTO `sys_role_menu` VALUES (2,1011);
+INSERT INTO `sys_role_menu` VALUES (2,1012);
+INSERT INTO `sys_role_menu` VALUES (2,1013);
+INSERT INTO `sys_role_menu` VALUES (2,1014);
+INSERT INTO `sys_role_menu` VALUES (2,1015);
+INSERT INTO `sys_role_menu` VALUES (2,1016);
+INSERT INTO `sys_role_menu` VALUES (2,1017);
+INSERT INTO `sys_role_menu` VALUES (2,1018);
+INSERT INTO `sys_role_menu` VALUES (2,1019);
+INSERT INTO `sys_role_menu` VALUES (2,1020);
+INSERT INTO `sys_role_menu` VALUES (2,1021);
+INSERT INTO `sys_role_menu` VALUES (2,1022);
+INSERT INTO `sys_role_menu` VALUES (2,1023);
+INSERT INTO `sys_role_menu` VALUES (2,1024);
+INSERT INTO `sys_role_menu` VALUES (2,1025);
+INSERT INTO `sys_role_menu` VALUES (2,1026);
+INSERT INTO `sys_role_menu` VALUES (2,1027);
+INSERT INTO `sys_role_menu` VALUES (2,1028);
+INSERT INTO `sys_role_menu` VALUES (2,1029);
+INSERT INTO `sys_role_menu` VALUES (2,1030);
+INSERT INTO `sys_role_menu` VALUES (2,1031);
+INSERT INTO `sys_role_menu` VALUES (2,1032);
+INSERT INTO `sys_role_menu` VALUES (2,1033);
+INSERT INTO `sys_role_menu` VALUES (2,1034);
+INSERT INTO `sys_role_menu` VALUES (2,1035);
+INSERT INTO `sys_role_menu` VALUES (2,1036);
+INSERT INTO `sys_role_menu` VALUES (2,1037);
+INSERT INTO `sys_role_menu` VALUES (2,1038);
+INSERT INTO `sys_role_menu` VALUES (2,1039);
+INSERT INTO `sys_role_menu` VALUES (2,1040);
+INSERT INTO `sys_role_menu` VALUES (2,1041);
+INSERT INTO `sys_role_menu` VALUES (2,1042);
+INSERT INTO `sys_role_menu` VALUES (2,1043);
+INSERT INTO `sys_role_menu` VALUES (2,1044);
+INSERT INTO `sys_role_menu` VALUES (2,1045);
+INSERT INTO `sys_role_menu` VALUES (2,1046);
+INSERT INTO `sys_role_menu` VALUES (2,1047);
+INSERT INTO `sys_role_menu` VALUES (2,1048);
 /*!40000 ALTER TABLE `sys_role_menu` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -760,7 +824,7 @@ CREATE TABLE `sys_user` (
   `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户信息表';
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户信息表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -769,8 +833,8 @@ CREATE TABLE `sys_user` (
 
 LOCK TABLES `sys_user` WRITE;
 /*!40000 ALTER TABLE `sys_user` DISABLE KEYS */;
-INSERT INTO `sys_user` VALUES (1,'admin','管理员',100,'00','','','1','','$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2','0','0','127.0.0.1','2026-09-20 16:37:13','2026-07-28 11:03:38','admin','2026-07-28 11:03:38','',NULL,'管理员');
-INSERT INTO `sys_user` VALUES (2,'system','系统管理员',100,'00','','','1','','$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2','0','0','127.0.0.1','2026-07-28 11:03:38','2026-07-28 11:03:38','admin','2026-07-28 11:03:38','admin','2026-07-29 16:15:27','');
+INSERT INTO `sys_user` VALUES (1,'admin','管理员',NULL,'00','','','0','','$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2','0','0','',NULL,'2026-07-28 11:03:38','admin','2026-07-28 11:03:38','',NULL,NULL);
+INSERT INTO `sys_user` VALUES (2,'system','系统管理员',NULL,'00','','','0','','$2a$10$ovtId9XkeTWVxnnU/t2noeII6RLgqhFitAit9Z5RsK0iXxWRQ.Ijm','0','0','',NULL,'2026-07-28 11:03:38','admin','2026-10-28 15:45:59','',NULL,NULL);
 /*!40000 ALTER TABLE `sys_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
