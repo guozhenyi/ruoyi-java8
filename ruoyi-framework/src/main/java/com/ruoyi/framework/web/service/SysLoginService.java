@@ -66,7 +66,17 @@ public class SysLoginService
         validateCaptcha(username, code, uuid);
         // 登录前置校验
         loginPreCheck(username, password);
-        // 用户验证
+        // 登录校验
+        LoginUser loginUser = doAuthentication(username, password);
+        // 生成token
+        return tokenService.createToken(loginUser);
+    }
+
+    /**
+     * 通用账号密码校验（与原 login 复用 AuthenticationManager 流程）
+     */
+    private LoginUser doAuthentication(String username, String password)
+    {
         Authentication authentication = null;
         try
         {
@@ -95,8 +105,7 @@ public class SysLoginService
         AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         recordLoginInfo(loginUser.getUserId());
-        // 生成token
-        return tokenService.createToken(loginUser);
+        return loginUser;
     }
 
     /**
@@ -120,7 +129,7 @@ public class SysLoginService
                 throw new CaptchaExpireException();
             }
             redisCache.deleteObject(verifyKey);
-            if (!code.equalsIgnoreCase(captcha))
+            if (StringUtils.isEmpty(code) || !code.equalsIgnoreCase(captcha))
             {
                 AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_FAIL, MessageUtils.message("user.jcaptcha.error")));
                 throw new CaptchaException();
